@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Keranjang</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 text-gray-800 p-6">
+  <h1 class="text-2xl font-bold mb-4">Detail Keranjang</h1>
+  <div id="cart-items" class="space-y-4"></div>
+  <p class="mt-4 font-bold">Total: Rp <span id="total">0</span></p>
+  <button onclick="checkout()" class="mt-4 md:inline-block px-4 py-2 bg-black text-white rounded hover:bg-orange-700">
+    Checkout
+  </button>
+
+  <script>
+    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+    const cartContainer = document.getElementById('cart-items');
+    const totalSpan = document.getElementById('total');
+    let total = 0;
+
+    function renderCart() {
+      cartContainer.innerHTML = '';
+      total = 0;
+
+      if (cart.length === 0) {
+        cartContainer.innerHTML = '<p class="text-gray-500">Keranjang kosong.</p>';
+        totalSpan.textContent = '0';
+        return;
+      }
+
+      cart.forEach((item, index) => {
+        const div = document.createElement('div');
+        div.className = 'flex gap-4 items-center bg-white p-4 rounded shadow';
+        div.innerHTML = `
+          <img src="${item.image}" class="w-20 h-20 object-contain" />
+          <div>
+            <h2 class="font-semibold">${item.title}</h2>
+            <p>Rp ${item.price} x <span id="qty-${index}">${item.qty}</span></p>
+            <button onclick="updateQuantity(${index}, 1)" class="mt-2 px-2 py-1 bg-green-500 text-white rounded hover:bg-green-700">+</button>
+            <button onclick="updateQuantity(${index}, -1)" class="mt-2 px-2 py-1 bg-red-500 text-white rounded hover:bg-red-700">-</button>
+          </div>
+        `;
+        cartContainer.appendChild(div);
+        total += item.price * item.qty;
+      });
+
+      totalSpan.textContent = total.toLocaleString('id-ID');
+    }
+
+    function updateQuantity(index, change) {
+      if (cart[index].qty + change < 1) {
+        alert("Jumlah barang tidak bisa kurang dari 1.");
+        return;
+      }
+      cart[index].qty += change;
+      localStorage.setItem('cart', JSON.stringify(cart));
+      renderCart();
+    }
+
+    function checkout() {
+      const cart = JSON.parse(localStorage.getItem("cart")) || [];
+      if (cart.length === 0) {
+        alert("Tidak bisa melakukan checkout. Keranjang Anda kosong.");
+        return;
+      }
+      // langsung redirect ke halaman checkout
+      window.location.href = "CHECOUT.html";
+    }
+
+    renderCart();
+  </script>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FOX SHOP - Home</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet" />
+</head>
+
+<body class="bg-gray-100 text-gray-800">
+
+  <!-- Navbar -->
+  <nav class="bg-orange-400 p-4 flex justify-between items-center">
+    <div class="text-xl font-bold text-white">KerebID</div>
+    <div class="space-x-4 flex items-center">
+      <a href="CHECOUT.HTML" class="relative">
+        <i class="fas fa-shopping-cart text-xl text-white"></i>
+        <span id="cart-count" class="absolute -top-2 -right-3 bg-black text-white text-xs rounded-full px-2">0</span>
+      </a>
+      <!-- Profil sebagai gambar -->
+      <a href="profil.html" class="block w-8 h-8 rounded-full overflow-hidden border-2 border-white">
+        <img src="stikman.jpg" alt="Profil" class="w-full h-full object-cover" />
+      </a>
+    </div>
+  </nav>
+
+  <!-- Produk -->
+  <section id="produk" class="p-8">
+    <h2 class="text-2xl font-bold mb-4">Produk Terbaru</h2>
+    <div id="product-list" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+  </section>
+
+  <script>
+    const productList = document.getElementById('product-list');
+    const cartCount = document.getElementById('cart-count');
+
+    // Update counter keranjang
+    function updateCartCount() {
+      const cart = JSON.parse(localStorage.getItem('cart')) || [];
+      const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+      cartCount.textContent = totalQty;
+    }
+
+    updateCartCount();
+
+    fetch('https://fakestoreapi.com/products')
+      .then(res => res.json())
+      .then(products => {
+        products.forEach(product => {
+          const price = Math.floor(product.price * 15000);
+          const card = document.createElement('div');
+          card.className = 'border p-4 rounded shadow bg-white hover:shadow-lg transition';
+          card.innerHTML = `
+            <a href="detailproduk.html?id=${product.id}">
+              <img src="${product.image}" alt="${product.title}" class="h-48 mx-auto mb-2 object-contain">
+              <h3 class="font-semibold text-lg mb-1 hover:underline">${product.title}</h3>
+            </a>
+            <p class="text-sm text-gray-600 mb-1">${product.description.substring(0, 60)}...</p>
+            <p class="text-orange-500 font-bold mb-2">Rp ${price.toLocaleString('id-ID')}</p>
+          `;
+          productList.appendChild(card);
+        });
+      });
+  </script>
+
+   <!-- Kontak / Footer -->
+   <footer id="kontak" class="bg-orange-600 text-white py-10 px-6">
+    <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div>
+        <h5 class="text-lg font-bold mb-2">KerebID</h5>
+        <p class="text-sm">Solusi digital untuk semua kebutuhan modern Anda.</p>
+      </div>
+      <div>
+        <h5 class="text-lg font-bold mb-2">Kontak</h5>
+        <p class="text-sm">📧 info@kereb.id</p>
+        <p class="text-sm">📞 +62 812-3456-7890</p>
+      </div>
+      <div>
+        <h5 class="text-lg font-bold mb-2">Ikuti Kami</h5>
+        <div class="flex space-x-4 text-xl">
+          <a href="#">📘</a>
+          <a href="#">📷</a>
+          <a href="#">🐦</a>
+        </div>
+      </div>
+    </div>
+    <p class="text-center mt-8 text-sm text-gray-300">&copy; 2025 KerebID. All rights reserved.</p>
+  </footer>
+
+
+</body>
+
+</html>

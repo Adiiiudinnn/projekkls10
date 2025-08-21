@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body>
+    <div class="flex items-center justify-center min-h-screen bg-cover bg-center" style="background-image: url('');">
+        <div class="bg-orange-300 bg-opacity-90 shadow-lg rounded-lg p-8 max-w-md w-full">
+          <h2 class="text-3xl font-bold text-gray-800 mb-4">DAFTAR</h2>
+          <form id="registration-form" class="space-y-4">
+            <input type="text" id="email" placeholder="Email/no telp" class="w-full px-4 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-orange-400" />
+            <input type="password" id="password" placeholder="Masukan kata sandi" class="w-full px-4 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-orange-400" />
+            <button type="submit" class="w-full bg-orange-400 hover:bg-orange-500 text-white font-semibold py-2 rounded">
+                Daftar Sekarang
+            </button>
+          </form>
+    
+          <div class="my-4 text-center text-sm text-gray-600">— atau daftar dengan —</div>
+    
+          <div class="flex gap-4 justify-center">
+            <button class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded flex items-center gap-2">
+              <img src="https://cdn-icons-png.flaticon.com/512/733/733547.png" alt="Facebook" class="w-5 h-5"> Facebook
+            </button>
+            <button class="bg-white border border-gray-300 px-4 py-2 rounded flex items-center gap-2">
+              <img src="https://cdn-icons-png.flaticon.com/512/281/281764.png" alt="Google" class="w-5 h-5"> Google
+            </button>
+          </div>
+    
+          <p class="text-center mt-4 text-sm text-gray-600">
+            Sudah punya akun?
+            <a href="masuk.html" class="text-orange-500 hover:underline">masuk</a>
+          </p>
+        </div>
+    </div>
+
+    <script>
+      document.getElementById('registration-form').addEventListener('submit', function(event) {
+        event.preventDefault(); // Mencegah pengiriman form
+
+        const email = document.getElementById('email').value;
+        const password = document.getElementById('password').value;
+
+        if (!email || !password) {
+          alert("Harap mengisi email dan kata sandi terlebih dahulu.");
+        } else {
+          // Jika semua input terisi, arahkan ke homepage
+          window.location.href = "homepage.html";
+        }
+      });
+    </script>
+</body>
+</html>

@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkout - KerebID</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-900 font-sans text-sm text-gray-800">
+
+  <div class="max-w-2xl mx-auto bg-white p-4 my-8 rounded-lg shadow">
+    
+    <!-- Header -->
+    <div class="bg-orange-400 text-black p-3 font-bold text-center rounded">
+      KerebID
+    </div>
+
+    <!-- Informasi Alamat -->
+    <div class="bg-gray-100 p-4 my-4 rounded">
+      <p class="font-bold">KerebID <span class="text-gray-500">(087804571177)</span></p>
+      <p class="text-gray-600 mt-1 text-xs">
+        Jalan Alamanda 1, Kelapa Dua. 245,<br />
+        Kp. Areman 2 RT 10/RW 07, Kota Depok, Jawa Barat 16457
+      </p>
+    </div>
+
+    <!-- Daftar Produk -->
+    <div id="produkCheckout" class="space-y-3">
+      <!-- Diisi lewat JavaScript -->
+    </div>
+
+    <!-- Rincian Harga Produk -->
+    <div class="my-4 border p-4 rounded">
+      <div id="rincianProduk" class="space-y-1 text-sm">
+        <!-- Diisi lewat JavaScript -->
+      </div>
+      <hr class="my-2" />
+      <div class="flex justify-between font-bold">
+        <span>Total pembayaran</span>
+        <span id="totalPembayaran" class="text-black">Rp 0</span>
+      </div>
+    </div>
+
+    <!-- Metode Pembayaran -->
+<div class="bg-gray-100 p-4 my-4 rounded">
+  <h3 class="font-bold mb-2">Metode pembayaran</h3>
+  <div class="space-y-2">
+    <label class="flex items-center gap-3">
+      <input type="radio" name="metode" value="COD" class="accent-blue-600" checked />
+      <span>Bayar di tempat (COD)</span>
+    </label>
+    <label class="flex items-center gap-3">
+      <input type="radio" name="metode" value="DANA" class="accent-blue-600" />
+      <span>DANA</span>
+    </label>
+    <label class="flex items-center gap-3">
+      <input type="radio" name="metode" value="OVO" class="accent-blue-600" />
+      <span>OVO</span>
+    </label>
+    <label class="flex items-center gap-3">
+      <input type="radio" name="metode" value="E-Wallet" class="accent-blue-600" />
+      <span>E-Wallet</span>
+    </label>
+  </div>
+</div>
+
+
+    <!-- Rincian Pembayaran -->
+    <div class="bg-gray-100 p-4 rounded">
+      <h3 class="font-bold mb-2">Rincian pembayaran</h3>
+      <div class="space-y-1 text-sm">
+        <div class="flex justify-between">
+          <span>Subtotal untuk produk</span>
+          <span id="subtotalProduk">Rp 0</span>
+        </div>
+        <div class="flex justify-between">
+          <span>Sub total pengiriman</span>
+          <span id="ongkir">Rp10.000</span>
+        </div>
+        <div class="flex justify-between">
+          <span>Biaya pelayanan</span>
+          <span id="biayaLayanan">Rp5.000</span>
+        </div>
+        <div class="flex justify-between">
+          <span>Voucher diskon</span>
+          <span id="diskon" class="text-red-500">-Rp5.000</span>
+        </div>
+      </div>
+      <hr class="my-2" />
+      <div class="flex justify-between font-bold">
+        <span>Total pembayaran</span>
+        <span id="totalBayar" class="text-black">Rp 0</span>
+      </div>
+    </div>
+
+    <!-- Button -->
+    <div class="text-right mt-4">
+      <button onclick="chekout()" class="bg-black text-white px-5 py-2 text-sm font-semibold hover:bg-gray-800 transition rounded">
+        Buat Pesanan
+      </button>
+    </div>
+  </div>
+
+  <script>
+    const produkContainer = document.getElementById("produkCheckout");
+    const rincianProduk = document.getElementById("rincianProduk");
+    const subtotalEl = document.getElementById("subtotalProduk");
+    const totalPembayaranEl = document.getElementById("totalPembayaran");
+    const totalBayarEl = document.getElementById("totalBayar");
+  
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    const ongkir = 10000;
+    const biayaLayanan = 5000;
+    const diskon = 5000;
+  
+    function updateCart(newCart) {
+      cart = newCart;
+      localStorage.setItem("cart", JSON.stringify(cart));
+      loadCheckout();
+    }
+  
+    function removeItem(index) {
+      cart.splice(index, 1);
+      updateCart(cart);
+    }
+  
+    function changeQty(index, type) {
+      if (type === "plus") {
+        cart[index].qty += 1;
+      } else if (type === "minus" && cart[index].qty > 1) {
+        cart[index].qty -= 1;
+      }
+      updateCart(cart);
+    }
+  
+    function chekout() {
+      const metode = document.querySelector('input[name="metode"]:checked').value;
+      alert("\nCheckout berhasil!");
+  
+      localStorage.removeItem("cart");
+      produkContainer.innerHTML = '<p class="text-center text-red-500">Checkout berhasil. Terima kasih!</p>';
+      rincianProduk.innerHTML = "";
+      subtotalEl.textContent = "Rp 0";
+      totalPembayaranEl.textContent = "Rp 0";
+      totalBayarEl.textContent = "Rp 0";
+      window.location.href = "DETAIL.html";
+    }
+  
+    function loadCheckout() {
+      produkContainer.innerHTML = "";
+      rincianProduk.innerHTML = "";
+  
+      if (cart.length === 0) {
+        produkContainer.innerHTML = '<p class="text-center text-red-500">Keranjang kosong</p>';
+        return;
+      }
+  
+      let subtotal = 0;
+  
+      cart.forEach((item, index) => {
+        const totalItem = item.price * item.qty;
+        subtotal += totalItem;
+  
+        const div = document.createElement("div");
+        div.className = "flex items-center border p-3 gap-4 rounded";
+        div.innerHTML = `
+          <img src="${item.image}" alt="${item.title}" class="w-20 h-20 object-cover rounded" />
+          <div class="flex-1">
+            <h3 class="font-bold">${item.title}</h3>
+            <div class="flex items-center gap-2 text-sm text-black mt-1">
+              <button onclick="changeQty(${index}, 'minus')" class="px-2 bg-gray-300 rounded font-bold">−</button>
+              <span>${item.qty}</span>
+              <button onclick="changeQty(${index}, 'plus')" class="px-2 bg-gray-300 rounded font-bold">+</button>
+              <span class="ml-4 font-semibold">Rp ${totalItem.toLocaleString("id-ID")}</span>
+            </div>
+          </div>
+          <button onclick="removeItem(${index})" title="Hapus">
+            🗑️
+          </button>
+        `;
+        produkContainer.appendChild(div);
+  
+        const detail = document.createElement("div");
+        detail.className = "flex justify-between";
+        detail.innerHTML = `
+          <span>${item.title} x${item.qty}</span>
+          <span>Rp ${totalItem.toLocaleString("id-ID")}</span>
+        `;
+        rincianProduk.appendChild(detail);
+      });
+  
+      const totalBayar = subtotal + ongkir + biayaLayanan - diskon;
+  
+      subtotalEl.textContent = `Rp ${subtotal.toLocaleString("id-ID")}`;
+      totalPembayaranEl.textContent = `Rp ${totalBayar.toLocaleString("id-ID")}`;
+      totalBayarEl.textContent = `Rp ${totalBayar.toLocaleString("id-ID")}`;
+    }
+  
+    loadCheckout();
+  </script>
+  
+  
